@@ -39,6 +39,18 @@ public:
     }
 };
 
+class NumericalPaper : public Paper {
+    int correct, wrong;
+
+public:
+    NumericalPaper(int c, int w)
+        : Paper("Numerical", 60, 0.35), correct(c), wrong(w) {}
+
+    double score() const override {
+        return clamp(4.0 * correct - 2.0 * wrong);
+    }
+};
+
 int main(){
   cout<<"Entrance Test Rank Calculator"<<endl;
   return 0;
