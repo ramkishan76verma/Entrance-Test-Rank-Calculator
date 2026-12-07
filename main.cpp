@@ -51,7 +51,14 @@ public:
     }
 };
 
-int main(){
-  cout<<"Entrance Test Rank Calculator"<<endl;
-  return 0;
+int main() {
+    Paper* p1 = new ObjectivePaper(20, 4);
+    Paper* p2 = new NumericalPaper(10, 3);
+
+    cout << p1->getTitle() << ": " << p1->score() << "/" << p1->getMaxMarks() << endl;
+    cout << p2->getTitle() << ": " << p2->score() << "/" << p2->getMaxMarks() << endl;
+
+    delete p1;
+    delete p2;
+    return 0;
 }
