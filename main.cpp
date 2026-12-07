@@ -8,6 +8,12 @@ protected:
   const double weightage;
   string title;
 
+    double clamp(double s) const {
+        if (s < 0) return 0;
+        if (s > maxMarks) return maxMarks;
+        return s;
+    }
+
 public:
   Paper(const string& t,int maxM, double w):
     maxMarks(maxM), weightage(w), title(t) {}
