@@ -27,6 +27,18 @@ public:
   string getTitle() const {return title;}
 };
 
+class ObjectivePaper : public Paper {
+    int correct, wrong;
+
+public:
+    ObjectivePaper(int c, int w)
+        : Paper("Objective", 100, 0.40), correct(c), wrong(w) {}
+
+    double score() const override {
+        return clamp(4.0 * correct - 1.0 * wrong);
+    }
+};
+
 int main(){
   cout<<"Entrance Test Rank Calculator"<<endl;
   return 0;
