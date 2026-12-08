@@ -64,13 +64,18 @@ public:
 };
 
 int main() {
-    Paper* p1 = new ObjectivePaper(20, 4);
-    Paper* p2 = new NumericalPaper(10, 3);
+    Paper* papers[3];
+    papers[0] = new ObjectivePaper(20, 4);
+    papers[1] = new NumericalPaper(10, 3);
+    papers[2] = new EssayPaper(38, 1);
 
-    cout << p1->getTitle() << ": " << p1->score() << "/" << p1->getMaxMarks() << endl;
-    cout << p2->getTitle() << ": " << p2->score() << "/" << p2->getMaxMarks() << endl;
+    for (int i = 0; i < 3; i++) {
+        cout << papers[i]->getTitle() << ": " << papers[i]->score()
+             << "/" << papers[i]->getMaxMarks() << endl;
+    }
 
-    delete p1;
-    delete p2;
+    for (int i = 0; i < 3; i++) {
+        delete papers[i];
+    }
     return 0;
 }
