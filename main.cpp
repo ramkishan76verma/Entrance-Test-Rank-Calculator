@@ -51,6 +51,18 @@ public:
     }
 };
 
+class EssayPaper : public Paper {
+    int awarded, violations;
+
+public:
+    EssayPaper(int a, int v)
+        : Paper("Essay", 50, 0.25), awarded(a), violations(v) {}
+
+    double score() const override {
+        return clamp(awarded - 2.0 * violations);
+    }
+};
+
 int main() {
     Paper* p1 = new ObjectivePaper(20, 4);
     Paper* p2 = new NumericalPaper(10, 3);
