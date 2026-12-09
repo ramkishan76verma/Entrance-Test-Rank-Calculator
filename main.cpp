@@ -96,6 +96,21 @@ public:
         papers[paperCount++] = p;
         return true;
     }
+    void computeFinal() {
+        double weighted = 0, totalWeight = 0;
+        for (int i = 0; i < paperCount; i++) {
+            weighted += papers[i]->score() / papers[i]->getMaxMarks() * 100.0
+                        * papers[i]->getWeightage();
+            totalWeight += papers[i]->getWeightage();
+        }
+        finalScore = (totalWeight > 0) ? weighted / totalWeight : 0;
+    }
+
+    void setRank(int r) { rank = r; }
+    int getRank() const { return rank; }
+    double getFinalScore() const { return finalScore; }
+    string getName() const { return name; }
+    int getRoll() const { return roll; }
 };
 
 int main() {
