@@ -114,18 +114,13 @@ public:
 };
 
 int main() {
-    Paper* papers[3];
-    papers[0] = new ObjectivePaper(20, 4);
-    papers[1] = new NumericalPaper(10, 3);
-    papers[2] = new EssayPaper(38, 1);
+    Candidate c;
+    c.setDetails("Aarav", 101);
+    c.addPaper(new ObjectivePaper(20, 4));
+    c.addPaper(new NumericalPaper(10, 3));
+    c.addPaper(new EssayPaper(38, 1));
 
-    for (int i = 0; i < 3; i++) {
-        cout << papers[i]->getTitle() << ": " << papers[i]->score()
-             << "/" << papers[i]->getMaxMarks() << endl;
-    }
-
-    for (int i = 0; i < 3; i++) {
-        delete papers[i];
-    }
+    c.computeFinal();
+    cout << c.getName() << " (" << c.getRoll() << ") final score: "<< c.getFinalScore() << endl;
     return 0;
 }
