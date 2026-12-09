@@ -63,6 +63,20 @@ public:
     }
 };
 
+class Candidate {
+    string name;
+    int roll;
+    Paper* papers[3];
+    int paperCount;
+    double finalScore;
+    int rank;
+
+public:
+    Candidate() : name(""), roll(0), paperCount(0), finalScore(0), rank(0) {
+        for (int i = 0; i < 3; i++) papers[i] = nullptr;
+    }
+
+
 int main() {
     Paper* papers[3];
     papers[0] = new ObjectivePaper(20, 4);
