@@ -76,6 +76,11 @@ public:
         for (int i = 0; i < 3; i++) papers[i] = nullptr;
     }
 
+    ~Candidate() {
+        for (int i = 0; i < paperCount; i++) delete papers[i];
+    }
+
+
 
 int main() {
     Paper* papers[3];
