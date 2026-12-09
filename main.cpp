@@ -80,7 +80,23 @@ public:
         for (int i = 0; i < paperCount; i++) delete papers[i];
     }
 
+    Candidate(const Candidate&) = delete;
+    Candidate& operator=(const Candidate&) = delete;
 
+    void setDetails(const string& n, int r) {
+        name = n;
+        roll = r;
+    }
+
+    bool addPaper(Paper* p) {
+        if (paperCount >= 3) {
+            delete p;
+            return false;
+        }
+        papers[paperCount++] = p;
+        return true;
+    }
+};
 
 int main() {
     Paper* papers[3];
