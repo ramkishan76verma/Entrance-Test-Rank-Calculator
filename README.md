@@ -50,6 +50,7 @@ g++ main.cpp -o rank_calculator
 
 ## Output
 
+```
 ==================== FINAL RANK LIST ====================
 Rank  Roll    Name        Final Score(%)
 ---------------------------------------------------------
@@ -60,6 +61,7 @@ Rank  Roll    Name        Final Score(%)
 5     103     Kabir       64.44
 6     105     Rohan       45.33
 =========================================================
+```
 
 ## Author
 
