@@ -113,6 +113,26 @@ public:
     int getRoll() const { return roll; }
 };
 
+const int N = 6;
+
+void rankCandidates(Candidate* order[], int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (order[j]->getFinalScore() < order[j + 1]->getFinalScore()) {
+                Candidate* temp = order[j];
+                order[j] = order[j + 1];
+                order[j + 1] = temp;
+            }
+
+    for (int i = 0; i < n; i++) {
+        if (i > 0 && order[i]->getFinalScore() == order[i - 1]->getFinalScore())
+            order[i]->setRank(order[i - 1]->getRank());
+        else
+            order[i]->setRank(i + 1);
+    }
+}
+
+
 int main() {
     Candidate c;
     c.setDetails("Aarav", 101);
