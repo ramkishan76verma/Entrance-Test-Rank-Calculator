@@ -131,6 +131,19 @@ void rankCandidates(Candidate* order[], int n) {
             order[i]->setRank(i + 1);
     }
 }
+void printRankList(Candidate* order[], int n) {
+    cout << "\n==================== FINAL RANK LIST ====================\n";
+    cout << left << setw(6) << "Rank" << setw(8) << "Roll"
+         << setw(12) << "Name" << "Final Score(%)" << endl;
+    cout << "---------------------------------------------------------\n";
+    for (int i = 0; i < n; i++) {
+        cout << left << setw(6) << order[i]->getRank()
+             << setw(8) << order[i]->getRoll()
+             << setw(12) << order[i]->getName()
+             << fixed << setprecision(2) << order[i]->getFinalScore() << endl;
+    }
+    cout << "=========================================================\n";
+}
 
 
 int main() {
