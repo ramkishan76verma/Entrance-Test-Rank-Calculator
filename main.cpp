@@ -145,15 +145,43 @@ void printRankList(Candidate* order[], int n) {
     cout << "=========================================================\n";
 }
 
-
 int main() {
-    Candidate c;
-    c.setDetails("Aarav", 101);
-    c.addPaper(new ObjectivePaper(20, 4));
-    c.addPaper(new NumericalPaper(10, 3));
-    c.addPaper(new EssayPaper(38, 1));
+    Candidate candidates[N];
 
-    c.computeFinal();
-    cout << c.getName() << " (" << c.getRoll() << ") final score: "<< c.getFinalScore() << endl;
+    candidates[0].setDetails("Aarav", 101);
+    candidates[0].addPaper(new ObjectivePaper(20, 4));
+    candidates[0].addPaper(new NumericalPaper(10, 3));
+    candidates[0].addPaper(new EssayPaper(38, 1));
+
+    candidates[1].setDetails("Diya", 102);
+    candidates[1].addPaper(new ObjectivePaper(18, 6));
+    candidates[1].addPaper(new EssayPaper(42, 0));
+
+    candidates[2].setDetails("Kabir", 103);
+    candidates[2].addPaper(new NumericalPaper(12, 2));
+    candidates[2].addPaper(new EssayPaper(30, 2));
+
+    candidates[3].setDetails("Meera", 104);
+    candidates[3].addPaper(new ObjectivePaper(22, 2));
+    candidates[3].addPaper(new NumericalPaper(9, 6));
+    candidates[3].addPaper(new EssayPaper(40, 0));
+
+    candidates[4].setDetails("Rohan", 105);
+    candidates[4].addPaper(new ObjectivePaper(15, 10));
+    candidates[4].addPaper(new NumericalPaper(8, 4));
+
+    candidates[5].setDetails("Sneha", 106);
+    candidates[5].addPaper(new ObjectivePaper(24, 1));
+    candidates[5].addPaper(new NumericalPaper(13, 1));
+    candidates[5].addPaper(new EssayPaper(45, 1));
+
+    Candidate* order[N];
+    for (int i = 0; i < N; i++) {
+        candidates[i].computeFinal();
+        order[i] = &candidates[i];
+    }
+
+    rankCandidates(order, N);
+    printRankList(order, N);
     return 0;
 }
