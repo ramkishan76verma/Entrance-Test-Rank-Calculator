@@ -50,7 +50,16 @@ g++ main.cpp -o rank_calculator
 
 ## Output
 
-(Sample output will be added here.)
+==================== FINAL RANK LIST ====================
+Rank  Roll    Name        Final Score(%)
+---------------------------------------------------------
+1     106     Sneha       88.67
+2     102     Diya        72.92
+3     104     Meera       68.40
+4     101     Aarav       68.23
+5     103     Kabir       64.44
+6     105     Rohan       45.33
+=========================================================
 
 ## Author
 
